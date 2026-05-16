@@ -1,0 +1,218 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  height: 160px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.25), transparent);
+  z-index: 2;
+}
+
+.card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-3px);
+}
+
+.card:hover .imgPanel {
+  transform: scale(1.05);
+  filter: brightness(1.1) saturate(1.1);
+}
+
+.card:hover .arrowBox {
+ /*  background: rgba(255, 193, 7, 0.12);
+  border-color: rgba(255, 193, 7, 0.4); */
+  color: var(--color-accent-border);
+}
+
+/* ── Left panel ── */
+.left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 16px 20px 20px;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.iconRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.iconBg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+}
+
+.iconGlow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: blur(8px);
+  opacity: 0.6;
+  font-size: 1rem;
+}
+
+.iconMain {
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.iconMain svg {
+  width: 16px;
+  height: 16px;
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--color-accent-dim);
+  border: 1px solid var(--color-accent-border);
+  color: rgba(255, 193, 7, 0.8);
+  border-radius: 999px;
+  padding: 2px 7px;
+  width: fit-content;
+}
+
+.desc {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Right image panel ── */
+.right {
+  flex-shrink: 0;
+  width: 130px;
+  position: relative;
+  overflow: hidden;
+}
+
+.imgPanel {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.imgOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right,
+    rgba(8, 8, 16, 0.75) 0%,
+    rgba(8, 8, 16, 0.1) 60%,
+    transparent 100%
+  );
+}
+
+/* ── Fallback colored backgrounds ── */
+.purpleBg { background: linear-gradient(135deg, #2e1065, #4c1d95, #1e1b4b); }
+.blueBg   { background: linear-gradient(135deg, #1e3a5f, #1d4ed8, #0c2340); }
+.tealBg   { background: linear-gradient(135deg, #042f2e, #0f766e, #134e4a); }
+.amberBg  { background: linear-gradient(135deg, #3d1a00, #b45309, #2d1800); }
+.roseBg   { background: linear-gradient(135deg, #3b0a1f, #9f1239, #1e0510); }
+.greenBg  { background: linear-gradient(135deg, #052e16, #166534, #031a0d); }
+
+/* ── Color glow variants ── */
+.purple .iconBg { background: radial-gradient(circle, #7c3aed, transparent); }
+.purple .iconGlow { color: #a855f7; }
+
+.blue .iconBg { background: radial-gradient(circle, #1d4ed8, transparent); }
+.blue .iconGlow { color: #60a5fa; }
+
+.teal .iconBg { background: radial-gradient(circle, #0f766e, transparent); }
+.teal .iconGlow { color: #2dd4bf; }
+
+.amber .iconBg { background: radial-gradient(circle, #b45309, transparent); }
+.amber .iconGlow { color: #fbbf24; }
+
+.rose .iconBg { background: radial-gradient(circle, #9f1239, transparent); }
+.rose .iconGlow { color: #fb7185; }
+
+.green .iconBg { background: radial-gradient(circle, #166534, transparent); }
+.green .iconGlow { color: #4ade80; }
+
+/* ── Arrow badge ── */
+.arrowBox {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: rgba(255, 193, 7, 0.4);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  z-index: 3;
+}
+
+.arrowBox svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ── Mobile ── */
+@media (max-width: 560px) {
+  .card { height: 130px; }
+  .right { width: 90px; }
+  .left { padding: 14px 12px 14px 14px; }
+}

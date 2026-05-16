@@ -1,0 +1,57 @@
+.section {
+  height: 100%;
+}
+
+.card {
+  height: 100%;
+  border: 2px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.025);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.3), transparent);
+}
+
+.card:hover {
+  border-color: var(--color-accent-border);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.8;
+  margin-bottom: 14px;
+}
+
+.accentLine {
+  width: 24px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+  margin-bottom: 18px;
+  opacity: 0.6;
+}
+
+.text {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin: 0;
+}
