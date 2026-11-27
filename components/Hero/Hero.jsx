@@ -7,7 +7,7 @@ export default function Hero() {
         Yoo <span className={styles.accent}> Game Art</span>
       </h1>
       <p className={styles.tagline}>
-        For creators, devs, and brands.
+        Game assets, developer notes &amp; videos
       </p>
     </section>
   );

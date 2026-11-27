@@ -1,11 +1,6 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
-  images: {
-    // Add domains here if you use next/image with external URLs
-    // e.g. domains: ['images.unsplash.com'],
-    domains: [],
-  },
+  output: 'export',
+  trailingSlash: true,
+  experimental: { workerThreads: true, webpackBuildWorker: false, cpus: 2 },
 };
-
-module.exports = nextConfig;

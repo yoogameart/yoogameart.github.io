@@ -1,16 +1,30 @@
 .section {
-  padding-bottom: var(--space-section);
+  padding-bottom: clamp(2rem, 6svh, 4rem);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
+  .section { display:flex; flex-direction:column; flex:1; padding-bottom:1rem; }
   .grid {
+    flex:1;
+    grid-auto-rows:1fr;
     grid-template-columns: 1fr;
+    gap: .65rem;
+  }
+}
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 1.08fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: clamp(16rem, 48svh, 28rem);
     gap: 1rem;
   }
+
+  .grid > :first-child { grid-row: span 2; }
+  .grid > a { height: auto; }
 }

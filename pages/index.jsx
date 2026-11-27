@@ -1,25 +1,23 @@
-import Layout from '../components/Layout/Layout';
+import ArchiveHeader from '../components/ArchiveHeader';
+import { Collection, Notes, Showcase } from '../components/ArchiveSections';
+import Footer from '../components/Footer/Footer';
 import Hero from '../components/Hero/Hero';
 import CardGrid from '../components/CardGrid/CardGrid';
-import About from '../components/About/About';
-import Contact from '../components/Contact/Contact';
-import styles from '../styles/Home.module.css';
-import ServicesSection from '../components/ServicesSection/ServicesSection';
-import AssetsSection from '../components/AssetsSection/AssetsSection';
-import LearnSection from '../components/LearnSection/LearnSection';
+import PageMeta from '../components/PageMeta';
 
 export default function Home() {
-  return (
-    <Layout>
-      <Hero />
-      <CardGrid />
-      <ServicesSection />
-      <AssetsSection />
-      <LearnSection />
-      <div className={styles.bottomRow}>
-        <About id='about' />
-        <Contact id='contact' />
+  return <>
+    <PageMeta title="Yoo Game Art | Game Assets, Templates & Developer Notes"
+      description="Explore Kasun Miuranga’s archive of 2D sprites, low-poly 3D models, sound effects, Godot and GDevelop templates, and articles on making indie games." />
+    <ArchiveHeader />
+    <main id="top">
+      <div className="wrap heroScreen"><Hero /><CardGrid /></div>
+      <div className="wrap lower">
+        <Collection preview />
+        <Notes preview />
+        <Showcase preview />
       </div>
-    </Layout>
-  );
+    </main>
+    <Footer />
+  </>;
 }

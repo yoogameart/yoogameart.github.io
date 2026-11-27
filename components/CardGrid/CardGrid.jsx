@@ -7,24 +7,24 @@ export default function CardGrid() {
       <div className={styles.grid}>
 
         <Card
-          title="Services"
-          subtitle="From idea to playable experience"
-          href="https://services.yoogameart.com"
-          image="/images/services.png"
-        />
-
-        <Card
           title="Assets"
           subtitle="Ready-to-use game assets"
-          href="https://assets.yoogameart.com"
-          image="/images/assets.png"
+          href="/collection/"
+          image="/archive/alien.webp"
         />
 
         <Card
-          title="Learn"
-          subtitle="Resources and tutorials"
-          href="https://learn.yoogameart.com"
-          image="/images/learn.png"
+          title="Notes"
+          subtitle="Developer notes and articles"
+          href="/notes/"
+          image="/blog-images/post3.jpg"
+        />
+
+        <Card
+          title="Showcase"
+          subtitle="Watch project demos and art videos"
+          href="/showcase/"
+          image="/archive/platformer.webp"
         />
 
       </div>

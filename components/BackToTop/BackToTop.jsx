@@ -8,11 +8,12 @@ export default function BackToTop() {
 
     useEffect(() => {
         const onScroll = () => setVisible(window.scrollY > 400);
-        window.addEventListener('scroll', onScroll);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
-    const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'auto' });
 
     return (
         <button

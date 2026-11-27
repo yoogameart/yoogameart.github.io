@@ -1,14 +1,15 @@
 .card {
   position: relative;
   display: block;
-  height: var(--card-height);
+  height: clamp(10rem, 46svh, var(--card-height));
   border-radius: var(--card-radius);
   overflow: hidden; 
   cursor: pointer;
+  background: #101115;
 
   border: 2px solid var(--color-border);
   text-decoration: none;
-  color: inherit;
+  color: #f0eee8;
 
   transition:
     transform var(--hover-duration) var(--hover-ease),
@@ -23,13 +24,15 @@
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 193, 7, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(130, 186, 255, 0.3), transparent);
 }
 
 /* Background layer */
 .bg {
   position: absolute;
   inset: 0;
+  bottom: 18%;
+  background-color: #101115;
   background-size: cover;
   background-position: center;
 
@@ -44,8 +47,8 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(10, 10, 20, 0.85) 0%,
-    rgba(10, 10, 20, 0.4) 30%,
+    rgba(10, 10, 20, 0.98) 0%,
+    rgba(10, 10, 20, 0.8) 20%,
     rgba(10, 10, 20, 0.05) 60%,
     transparent 100%
   );
@@ -67,7 +70,7 @@
 
 .card:hover .glass {
   background: rgba(255, 255, 255, 0.07);
-  border-top-color: rgba(255, 193, 7, 0.15);
+  border-top-color: rgba(130, 186, 255, 0.15);
 }
 
 /* Content */
@@ -77,19 +80,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 2rem;
-}
-
-.icon {
-  font-size: 1.6rem;
-  color: var(--color-accent);
-  margin-bottom: 0.75rem;
-  display: inline-flex;
-  width: 2rem;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: clamp(1rem, 2vw, 2rem);
 }
 
 .title {
@@ -104,9 +95,9 @@
 .subtitle {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  color: var(--color-text-muted);
+  color: #dedde2;
   display: flex;
-  align-items: ceneter;
+  align-items: center;
  /*  gap: 0.4rem; */
 }
 
@@ -119,7 +110,7 @@
 .card:hover {
   transform: translateY(-6px);
   border-color: var(--color-accent);
-  background: rgba(255, 255, 255, 0.04);
+  background: #101115;
 
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.55),
@@ -150,12 +141,43 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .card {
-    height: var(--card-height-mobile);
+    display: grid;
+    grid-template-columns: clamp(5rem, 26vw, 9rem) 1fr;
+    height: auto;
+    min-height: clamp(6rem, 15svh, 8rem);
   }
 
-  .content {
-    padding: 1.5rem;
+  .bg {
+    position: relative;
+    inset: auto;
+    background-size: contain;
+    background-repeat: no-repeat;
   }
+
+  .overlay, .glass { display: none; }
+  .content { position: relative; padding: .85rem 1rem; justify-content: center; }
+  .title { font-size: 1.35rem; }
+}
+@media (min-width: 960px) {
+  .card:first-child .bg {
+    inset: 0;
+    background-size: auto 95%;
+    background-repeat: no-repeat;
+    background-position: right center;
+  }
+
+  .card:first-child .overlay {
+    background: linear-gradient(75deg, #101115 10%, rgba(16,17,21,.8) 30%, transparent 65%);
+  }
+
+  .card .glass { display: none; }
+  .card:not(:first-child) .bg { inset: 0 0 0 40%; }
+  .card:not(:first-child) .overlay {
+    background: linear-gradient(90deg, #101115 35%, rgba(16,17,21,.9) 44%, transparent 72%);
+  }
+
+  .card:not(:first-child) .content { width: 55%; justify-content: center; }
+  .card .subtitle { gap: .4rem; }
 }
